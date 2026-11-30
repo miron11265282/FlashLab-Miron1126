@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="ru" data-l="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лаборатория — Flash Lab</title><meta name="description" content="Fastboot-терминал в браузере и викторина «Угадай телефон по кодовому имени». Мини-лаборатория игры Flash Lab.">
+<meta name="theme-color" content="#000"><link rel="icon" href="../img/icon-192.png"><meta property="og:image" content="../img/hero.jpg">
+<style>
+html[data-l=ru] .en,html[data-l=en] .ru{display:none!important}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;background:#000;color:#f5f5f7;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#f5b51b;text-decoration:none}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:24px;align-items:center;justify-content:center;height:52px;background:#000c;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-size:13px;border-bottom:1px solid #ffffff14;overflow-x:auto;padding:0 14px;white-space:nowrap}
+nav a{color:#f5f5f7cc}nav a:hover,nav a.on{color:#fff}nav b{color:#f5b51b}
+nav button{background:none;border:1px solid #ffffff33;color:#f5f5f7;border-radius:99px;font:600 12px inherit;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:80px 0 40px}
+.nick{font-size:14px;letter-spacing:6px;text-transform:uppercase;background:linear-gradient(90deg,#f5b51b,#fff,#f5b51b);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 6s linear infinite}@keyframes sh{to{background-position:200%}}
+h1{font-size:clamp(44px,8vw,88px);line-height:1.02;margin:10px 0;font-weight:700;letter-spacing:-2px}
+h1 span,h2 span{background:linear-gradient(135deg,#ffe08a,#f5b51b 50%,#d4810a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(32px,5vw,54px);letter-spacing:-1px;margin:0 0 8px;line-height:1.05}
+.sub{color:#a1a1a6;font-size:20px;max-width:640px;margin:0 auto}
+section{padding:60px 0}
+.lead{color:#a1a1a6;max-width:640px;margin:0 0 24px}
+/* terminal */
+.term{background:#0b0b0d;border:1px solid #ffffff1a;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -40px #f5b51b55}
+.tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#151518;border-bottom:1px solid #ffffff12;font-size:13px;color:#8e8e93}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.out{height:380px;overflow-y:auto;padding:14px 16px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.out .c{color:#f5b51b}.out .ok{color:#30d158}.out .er{color:#ff453a}.out .dm{color:#8e8e93}
+.inl{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #ffffff12;font:14px ui-monospace,Menlo,Consolas,monospace}
+.inl b{color:#30d158;font-weight:400;white-space:nowrap}
+.inl input{flex:1;min-width:0;background:none;border:0;color:#f5f5f7;font:inherit;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips button{background:#1c1c1e;border:1px solid #ffffff1a;color:#f5f5f7;border-radius:99px;padding:6px 12px;font:13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.chips button:hover{border-color:#f5b51b;color:#f5b51b}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.phone{background:linear-gradient(160deg,#1c1c1e,#0b0b0d);border:1px solid #ffffff1a;border-radius:18px;padding:20px;text-align:center}
+.scr{width:150px;height:260px;margin:6px auto 14px;border-radius:24px;border:6px solid #2c2c2e;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;font:12px ui-monospace,Menlo,monospace;color:#8e8e93;transition:background .3s;padding:8px}
+.scr.fb{background:#06121f;color:#7fd1ff}.scr.boot{background:radial-gradient(circle,#2a2a2e,#000);color:#fff}.scr.brick{background:#000;color:#ff453a}.scr.edl{background:#000;color:#f5b51b}
+.scr big{font-size:30px;margin-bottom:6px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:#a1a1a6;text-align:left}.stat b{color:#f5f5f7;font-weight:600}
+.bar{height:6px;background:#2c2c2e;border-radius:3px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:#f5b51b;transition:width .2s}
+/* quiz */
+.quiz{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;background:#0b0b0d;border:1px solid #ffffff1a;border-radius:22px;padding:28px}
+.qimg{height:300px;display:grid;place-items:center;position:relative}
+.qimg img{max-height:300px;max-width:100%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 1px #f5b51b);transition:filter .5s}
+.qimg.show img{filter:none}
+.code{font:700 clamp(30px,5vw,46px) ui-monospace,Menlo,Consolas,monospace;color:#f5b51b;margin:4px 0 14px;word-break:break-all}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:#1c1c1e;border:1px solid #ffffff1a;color:#f5f5f7;border-radius:14px;padding:14px;font:600 16px inherit;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.opts button:hover{border-color:#f5b51b}.opts .good{background:#30d15833;border-color:#30d158}.opts .bad{background:#ff453a33;border-color:#ff453a}
+.score{display:flex;gap:18px;color:#a1a1a6;font-size:14px;margin-top:16px;flex-wrap:wrap}.score b{color:#f5b51b;font-size:20px}
+.next{margin-top:14px;background:#f5b51b;color:#000;border:0;border-radius:99px;padding:10px 22px;font:700 15px inherit;cursor:pointer;visibility:hidden}
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gl div{background:#0b0b0d;border:1px solid #ffffff1a;border-radius:18px;padding:18px;transition:transform .2s,border-color .2s}
+.gl div:hover{transform:translateY(-4px);border-color:#f5b51b}
+.gl b{display:block;color:#f5b51b;font-family:ui-monospace,Menlo,monospace;margin-bottom:4px}.gl p{margin:0;color:#a1a1a6;font-size:15px}
+.cta{text-align:center;padding:70px 0 90px}
+.btn{display:inline-block;background:#f5b51b;color:#000;font-weight:700;border-radius:99px;padding:13px 26px;margin:6px}.btn.s{background:#1c1c1e;color:#f5f5f7;border:1px solid #ffffff22}
+footer{border-top:1px solid #ffffff14;padding:26px 0 40px;color:#8e8e93;font-size:14px;text-align:center}
+@media (max-width:820px){.grid,.quiz{grid-template-columns:1fr}.gl{grid-template-columns:1fr 1fr}.qimg{height:220px}.qimg img{max-height:220px}.out{height:320px}}
+@media (max-width:480px){.gl,.opts{grid-template-columns:1fr}nav{justify-content:flex-start}}
+</style>
+<script>(function(){var l=localStorage.getItem('fl_l')||((navigator.language||'ru').slice(0,2)==='ru'?'ru':'en');document.documentElement.dataset.l=l;document.documentElement.lang=l})()</script>
+</head><body>
+<nav><a href="../"><b>miron1126</b> Flash Lab</a><a href="../download/"><span class="ru">Скачать</span><span class="en">Download</span></a><a href="../wiki/"><span class="ru">Вики</span><span class="en">Wiki</span></a><a class="on" href="./"><span class="ru">Лаборатория</span><span class="en">Lab</span></a><a href="../news/"><span class="ru">Новости</span><span class="en">News</span></a><a href="../leaders/"><span class="ru">Лидеры</span><span class="en">Leaders</span></a><button id="lang"><span class="ru">EN</span><span class="en">RU</span></button></nav>
+
+<div class="hero wrap"><div class="nick">miron1126 lab</div><h1><span class="ru">Лаборатория</span><span class="en">The <span>Lab</span></span><span class="ru"> <span>прошивки</span></span></h1>
+<p class="sub"><span class="ru">Попробуй прошить телефон прямо в браузере и проверь, знаешь ли ты кодовые имена смартфонов. Всё понарошку: ни один телефон не пострадает.</span><span class="en">Flash a phone right in the browser and test whether you know smartphone codenames. All pretend: no phones will be harmed.</span></p></div>
+
+<section id="fastboot"><div class="wrap">
+<h2>fastboot<span>.</span>sim</h2>
+<p class="lead"><span class="ru">Подключён телефон в режиме fastboot. Разблокируй загрузчик, прошей recovery и систему. Ошибёшься с образом — получишь «кирпич» и будешь спасать через EDL, как в игре.</span><span class="en">A phone is connected in fastboot mode. Unlock the bootloader, flash recovery and the system. Pick the wrong image and you get a brick to rescue via EDL, just like in the game.</span></p>
+<div class="grid">
+ <div><div class="term"><div class="tbar"><i></i><i></i><i></i><span id="tdev">fastboot</span></div><div class="out" id="out"></div>
+ <form class="inl" id="tf"><b>C:\platform-tools&gt;</b><input id="cmd" autocomplete="off" spellcheck="false" aria-label="command"></form></div>
+ <div class="chips" id="chips"></div></div>
+ <div class="phone"><div class="scr fb" id="scr"><big>🤖</big>FASTBOOT MODE</div>
+  <div class="stat"><span>device</span><b id="sDev">—</b><span>bootloader</span><b id="sBl">locked</b><span>recovery</span><b id="sRec">stock</b><span>system</span><b id="sSys">stock</b></div>
+  <div class="bar"><i id="bar"></i></div></div>
+</div></div></section>
+
+<section id="quiz"><div class="wrap">
+<h2><span class="ru">Угадай телефон</span><span class="en">Guess the phone</span></h2>
+<p class="lead"><span class="ru">У каждого смартфона есть кодовое имя: прошивки ищут именно по нему. Какой телефон скрывается за этим словом?</span><span class="en">Every smartphone has a codename, and firmware is found by it. Which phone hides behind this word?</span></p>
+<div class="quiz"><div class="qimg" id="qimg"><img id="qpic" alt=""></div>
+ <div><div class="dm" style="color:#8e8e93;font-size:13px;letter-spacing:3px">CODENAME</div><div class="code" id="qcode"></div>
+ <div class="opts" id="opts"></div>
+ <div class="score"><span><span class="ru">Счёт</span><span class="en">Score</span> <b id="qs">0</b></span><span><span class="ru">Серия</span><span class="en">Streak</span> <b id="qst">0</b></span><span><span class="ru">Рекорд</span><span class="en">Best</span> <b id="qb">0</b></span></div>
+ <button class="next" id="qn"><span class="ru">Дальше →</span><span class="en">Next →</span></button></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="ru">Словарик</span><span class="en">Glossary</span></h2>
+<div class="gl">
+<div><b>bootloader</b><p class="ru">Загрузчик. Пока он закрыт, чужую прошивку не поставить.</p><p class="en">Locked until you unlock it: no custom firmware before that.</p></div>
+<div><b>fastboot</b><p class="ru">Режим телефона и программа на ПК, чтобы шить разделы по USB.</p><p class="en">A phone mode and a PC tool to flash partitions over USB.</p></div>
+<div><b>recovery</b><p class="ru">Отдельная мини-система для сброса и установки прошивок.</p><p class="en">A separate mini-system for resets and installing firmware.</p></div>
+<div><b>EDL</b><p class="ru">Аварийный режим Qualcomm. Последний шанс для «кирпича».</p><p class="en">Qualcomm emergency mode. The last hope for a brick.</p></div>
+<div><b>bootloop</b><p class="ru">Телефон бесконечно перезагружается на логотипе.</p><p class="en">The phone reboots forever on the logo.</p></div>
+<div><b>codename</b><p class="ru">Внутреннее имя модели: hammerhead, cheeseburger, spacewar…</p><p class="en">The model's internal name: hammerhead, cheeseburger, spacewar…</p></div>
+</div></div></section>
+
+<div class="cta wrap"><h2><span class="ru">В игре всё по-настоящему</span><span class="en">The game goes deeper</span></h2>
+<p class="sub" style="margin-bottom:20px"><span class="ru">654 модели, 609 прошивок и 3D-ремонт.</span><span class="en">654 models, 609 firmwares and 3D repair.</span></p>
+<a class="btn" href="../download/"><span class="ru">Скачать Flash Lab</span><span class="en">Download Flash Lab</span></a><a class="btn s" href="../wiki/"><span class="ru">Вики</span><span class="en">Wiki</span></a></div>
+
+<footer><a href="https://miron11265282.github.io/">miron1126</a> · <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/">PhoneLogy</a> · <a href="https://miron11265282.github.io/TechShop-Miron1126/">TechShop</a> · <a href="https://miron11265282.github.io/TechVerse-Miron1126/">TechVerse</a> · <a href="https://miron11265282.github.io/mess/">miron1126mess</a> · <a href="https://miron11265282.github.io/Numerology-miron1126/"><span class="ru">Нумерология</span><span class="en">Numerology</span></a></footer>
+
+<script>
+(function(){
+var d=document.documentElement,$=function(i){return document.getElementById(i)};function t(r,e){return d.dataset.l==='ru'?r:e}
+$('lang').onclick=function(){var l=d.dataset.l==='ru'?'en':'ru';d.dataset.l=l;d.lang=l;localStorage.setItem('fl_l',l)};
+var PH={hammerhead:'Nexus 5',bullhead:'Nexus 5X',shamu:'Nexus 6',sailfish:'Pixel',blueline:'Pixel 3',sunfish:'Pixel 4a',oriole:'Pixel 6',raven:'Pixel 6 Pro',bluejay:'Pixel 6a',panther:'Pixel 7',shiba:'Pixel 8',husky:'Pixel 8 Pro',felix:'Pixel Fold',bacon:'OnePlus One',cheeseburger:'OnePlus 5',enchilada:'OnePlus 6',guacamole:'OnePlus 7 Pro',kebab:'OnePlus 8T',lemonade:'OnePlus 9',salami:'OnePlus 11',avicii:'OnePlus Nord',beryllium:'Poco F1',alioth:'Poco F3',munch:'Poco F4',surya:'Poco X3 NFC',ginkgo:'Redmi Note 8',lavender:'Redmi Note 7',whyred:'Redmi Note 5 Pro',mojito:'Redmi Note 10',sweet:'Redmi Note 10 Pro',spes:'Redmi Note 11',santoni:'Redmi 4X',sagit:'Xiaomi Mi 6',dipper:'Xiaomi Mi 8',cepheus:'Xiaomi Mi 9',umi:'Xiaomi Mi 10',venus:'Xiaomi Mi 11',cupid:'Xiaomi 12',fuxi:'Xiaomi 13',ishtar:'Xiaomi 13 Ultra',pipa:'Xiaomi Pad 6','gt-i9100':'Galaxy S II',i9300:'Galaxy S III',herolte:'Galaxy S7',starlte:'Galaxy S9',crownlte:'Galaxy Note 9',beyond1lte:'Galaxy S10',a52q:'Galaxy A52',dm3q:'Galaxy S23 Ultra',spacewar:'Nothing Phone (1)',pong:'Nothing Phone (2)',pacman:'Nothing Phone (2a)',tetris:'CMF Phone 1',h815:'LG G4',judyln:'LG G7 ThinQ',flashlmdd:'LG V50',FP5:'Fairphone 5',fairphone4:'Fairphone 4',librem5:'Librem 5',pinephonepro:'PinePhone Pro',falcon:'Moto G (2013)',titan:'Moto G (2014)',jelly2:'Unihertz Jelly 2'};
+var K=Object.keys(PH);function pick(a){return a[Math.random()*a.length|0]}
+// ---- fastboot sim
+var out=$('out'),cmd=$('cmd'),scr=$('scr'),bar=$('bar'),busy=0,hist=[],hi=0;
+var S={dev:pick(['oriole','cheeseburger','alioth','spacewar','ginkgo','enchilada','beryllium']),bl:0,rec:'stock',sys:'stock',st:'fb',ser:''};
+S.ser=Math.random().toString(16).slice(2,10);
+function p(s,c){var e=document.createElement('div');if(c)e.className=c;e.textContent=s;out.appendChild(e);out.scrollTop=out.scrollHeight}
+function ui(){$('sDev').textContent=S.st==='off'?'—':S.dev;$('sBl').textContent=S.bl?'unlocked':'locked';$('sBl').style.color=S.bl?'#30d158':'';$('sRec').textContent=S.rec;$('sSys').textContent=S.sys;
+ var m={fb:['🤖','FASTBOOT MODE'],boot:['✨',t('Загрузка…','Booting…')],on:['📱',S.sys==='stock'?'Android':'LineageOS'],rec:['🛠','RECOVERY'],brick:['💀',t('кирпич','brick')],edl:['⚡','EDL 9008'],loop:['🔁','bootloop']}[S.st]||['','' ];
+ scr.className='scr '+(S.st==='fb'?'fb':S.st==='brick'||S.st==='loop'?'brick':S.st==='edl'?'edl':'boot');scr.innerHTML='<big>'+m[0]+'</big>'+m[1];$('tdev').textContent=S.st==='edl'?'QDLoader 9008':S.st==='fb'?'fastboot · '+S.ser:'adb'}
+function prog(name,ms,done){busy=1;var s=0,n=Math.max(4,ms/120|0),iv=setInterval(function(){s++;bar.style.width=(s/n*100)+'%';if(s>=n){clearInterval(iv);busy=0;setTimeout(function(){bar.style.width=0},400);done()}},120);p("Sending '"+name+"' ("+(20000+Math.random()*80000|0)+" KB)",'dm')}
+function needFb(){if(S.st!=='fb'){p(S.st==='edl'?'< waiting for any device >  (EDL: '+t('используй','use')+' qfil)':'< waiting for any device >','er');return 0}return 1}
+var H={
+ help:function(){p(t('Команды:','Commands:')+'\n  fastboot devices\n  fastboot getvar all\n  fastboot flashing unlock\n  fastboot flash recovery twrp-'+S.dev+'.img\n  fastboot flash system lineage-'+S.dev+'.img\n  fastboot reboot | reboot recovery | reboot bootloader\n  fastboot erase userdata\n  qfil   ('+t('спасение кирпича','unbrick')+')\n  clear','dm')},
+ devices:function(){if(S.st==='fb')p(S.ser+'\tfastboot');else if(S.st==='edl')p(t('fastboot не видит телефон. В диспетчере: Qualcomm HS-USB QDLoader 9008','fastboot sees nothing. Device manager: Qualcomm HS-USB QDLoader 9008'),'c')},
+ getvar:function(){if(!needFb())return;p('(bootloader) product: '+S.dev+'\n(bootloader) unlocked: '+(S.bl?'yes':'no')+'\n(bootloader) secure: '+(S.bl?'no':'yes')+'\n(bootloader) slot-count: 2\n(bootloader) current-slot: a\nall: Done!!\nFinished. Total time: 0.04'+(Math.random()*9|0)+'s')},
+ unlock:function(){if(!needFb())return;if(S.bl){p('FAILED (remote: \'Device already unlocked\')','er');return}p(t('На телефоне: «Разблокировать загрузчик?» … ДА','On the phone: "Unlock the bootloader?" … YES'),'c');prog('unlock',900,function(){S.bl=1;p('OKAY [  1.12s]\nFinished. '+t('Данные стёрты.','Data wiped.'),'ok');ui();sfx(880)})},
+ flash:function(a){if(!needFb())return;var part=a[2],img=a[3]||'';if(!part||!img){p('fastboot: usage: fastboot flash <partition> <filename>','er');return}
+  if(!S.bl){p("FAILED (remote: 'Flashing is not allowed in Lock State')",'er');sfx(220);return}
+  var m=img.match(/^(twrp|lineage|stock)-([\w-]+)\.img$/i);if(!m){p("fastboot: error: cannot load '"+img+"': No such file or directory",'er');return}
+  prog(part,part==='system'?2600:1200,function(){p("Writing '"+part+"' OKAY [  "+(Math.random()*3+.3).toFixed(2)+"s]",'ok');
+   if(m[2].toLowerCase()!==S.dev.toLowerCase()){if(Math.random()<.6){S.st='brick';p(t('Образ от другого телефона (','Image is for another phone (')+m[2]+')! '+t('Экран погас… «кирпич». Попробуй qfil.','Screen went dark… brick. Try qfil.'),'er');sfx(140);ui();return}p(t('Повезло: раздел не тот, но телефон жив. Не делай так 😅','Lucky: wrong image, phone survived. Don\'t do that 😅'),'c');return}
+   if(part==='recovery')S.rec=m[1].toLowerCase()==='twrp'?'TWRP 3.7':'stock';else if(part==='system')S.sys=m[1].toLowerCase()==='lineage'?'LineageOS 21':'stock';else if(part!=='boot'){p(t('Раздел записан.','Partition written.'),'dm')}
+   ui();sfx(990);ach()})},
+ erase:function(a){if(!needFb())return;prog(a[2]||'userdata',700,function(){p("Erasing '"+(a[2]||'userdata')+"' OKAY",'ok')})},
+ reboot:function(a){if(S.st==='brick'){p('< waiting for any device >','er');return}if(S.st!=='fb'&&S.st!=='on'&&S.st!=='rec'&&S.st!=='loop'){p('< waiting for any device >','er');return}
+  var to=a[2]||'';p('Rebooting'+(to?' into '+to:'')+'…','dm');S.st='boot';ui();
+  setTimeout(function(){if(to==='bootloader')S.st='fb';else if(to==='recovery')S.st='rec';else S.st=(S.sys!=='stock'&&S.bl&&Math.random()<.25&&!S.wiped)?'loop':'on';
+   if(S.st==='loop')p(t('Bootloop! Подсказка: fastboot erase userdata, потом reboot.','Bootloop! Hint: fastboot erase userdata, then reboot.'),'er');
+   if(S.st==='on')p(t('Телефон загрузился: ','Phone booted: ')+(S.sys==='stock'?'Android':'LineageOS 21')+' ✓','ok');ui();ach()},1600)},
+ qfil:function(){if(S.st!=='brick'&&S.st!=='edl'){p(t('QFIL: устройство в EDL не найдено. Это для «кирпичей».','QFIL: no EDL device. That\'s for bricks.'),'dm');return}
+  S.st='edl';ui();p('QFIL: Qualcomm HS-USB QDLoader 9008 (COM7)','c');prog('prog_firehose_ddr.elf + rawprogram0.xml',3000,function(){S.sys='stock';S.rec='stock';S.bl=0;S.st='fb';p(t('Download Succeed. Телефон спасён! Загрузчик снова закрыт.','Download Succeed. Phone saved! Bootloader is locked again.'),'ok');ui();S.saved=1;ach()})},
+ clear:function(){out.innerHTML=''}
+};
+function run(line){line=line.trim();if(!line||busy)return;p('C:\\platform-tools>'+line,'c');hist.push(line);hi=hist.length;
+ var a=line.replace(/^\.\//,'').split(/\s+/);if(a[0]==='adb'&&a[1]==='reboot'){a=['fastboot','reboot',a[2]]}
+ if(a[0]==='help'||a[0]==='?')return H.help();if(a[0]==='clear'||a[0]==='cls')return H.clear();if(a[0]==='qfil'||a[0]==='edl')return H.qfil();
+ if(a[0]!=='fastboot'){p("'"+a[0]+"' "+t('не является командой. Напиши help','is not a command. Type help'),'er');return}
+ var c=a[1];if(c==='devices')H.devices();else if(c==='getvar')H.getvar();else if((c==='flashing'||c==='oem')&&a[2]==='unlock')H.unlock();else if(c==='flash')H.flash(a);else if(c==='erase'){S.wiped=1;H.erase(a)}else if(c==='reboot'||c==='reboot-bootloader')H.reboot(c==='reboot-bootloader'?[0,0,'bootloader']:a);else p('fastboot: unknown command '+c,'er')}
+$('tf').onsubmit=function(e){e.preventDefault();run(cmd.value);cmd.value=''};
+cmd.onkeydown=function(e){if(e.key==='ArrowUp'&&hi>0){cmd.value=hist[--hi];e.preventDefault()}if(e.key==='ArrowDown'){cmd.value=hist[++hi]||'';hi=Math.min(hi,hist.length)}};
+var C=['fastboot devices','fastboot getvar all','fastboot flashing unlock','fastboot flash recovery twrp-'+S.dev+'.img','fastboot flash system lineage-'+S.dev+'.img','fastboot reboot','fastboot flash boot stock-hammerhead.img','qfil','help'];
+C.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.onclick=function(){if(busy)return;cmd.value=c;run(c);cmd.value=''};$('chips').appendChild(b)});
+var A={};function ach(){var g=function(k,r,e){if(!A[k]){A[k]=1;p('🏆 '+t(r,e),'c')}};if(S.bl)g('u','Достижение: загрузчик открыт','Achievement: bootloader unlocked');if(S.rec!=='stock')g('r','Достижение: свой recovery','Achievement: custom recovery');if(S.st==='on'&&S.sys!=='stock')g('l','Достижение: кастомная прошивка работает!','Achievement: custom ROM boots!');if(S.saved)g('s','Достижение: спас кирпич','Achievement: unbricked a phone')}
+var ac;function sfx(f){try{ac=ac||new(window.AudioContext||window.webkitAudioContext);var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
+p('Flash Lab platform-tools 35.0.2 (sim)','dm');p(t('Телефон подключён. Напиши help или жми кнопки под терминалом.','Phone connected. Type help or use the buttons below.'),'dm');ui();
+// ---- quiz
+var sc=0,st=0,best=+localStorage.getItem('fl_qb')||0,cur;$('qb').textContent=best;
+function q(){cur=pick(K);var o=[cur];while(o.length<4){var x=pick(K);if(o.indexOf(x)<0&&PH[x]!==PH[cur])o.push(x)}o.sort(function(){return Math.random()-.5});
+ $('qcode').textContent=cur;$('qimg').className='qimg';$('qpic').src='../img/ph_'+cur+'.png';$('qn').style.visibility='hidden';var box=$('opts');box.innerHTML='';
+ o.forEach(function(k){var b=document.createElement('button');b.textContent=PH[k];b.onclick=function(){if(box.dataset.done)return;box.dataset.done=1;var ok=k===cur;b.className=ok?'good':'bad';
+  [].forEach.call(box.children,function(x){if(x.textContent===PH[cur])x.className='good'});$('qimg').className='qimg show';
+  if(ok){sc+=10+st*2;st++;sfx(990)}else{st=0;sfx(200)}if(sc>best){best=sc;localStorage.setItem('fl_qb',best)}$('qs').textContent=sc;$('qst').textContent=st;$('qb').textContent=best;$('qn').style.visibility='visible'};box.appendChild(b)});delete box.dataset.done}
+$('qn').onclick=q;q();
+})();
+</script></body></html>
