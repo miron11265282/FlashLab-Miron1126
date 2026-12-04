@@ -3,18 +3,18 @@
 <h3 align="center">⚡ Игра про прошивку и ремонт смартфонов · A phone flashing &amp; repair game</h3>
 
 <p align="center">
-<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases/latest"><img src="https://img.shields.io/github/v/release/miron11265282/FlashLab-Miron1126?style=flat-square&color=f2b632&label=версия" alt="release"></a>
-<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases"><img src="https://img.shields.io/github/downloads/miron11265282/FlashLab-Miron1126/total?style=flat-square&color=2f7d6d&label=скачиваний" alt="downloads"></a>
-<a href="https://github.com/miron11265282/FlashLab-Miron1126/stargazers"><img src="https://img.shields.io/github/stars/miron11265282/FlashLab-Miron1126?style=flat-square&color=f2c14e&label=⭐" alt="stars"></a>
+<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases/latest"><img src="https://img.shields.io/github/v/release/miron11265282/FlashLab-Miron1126?labelColor=15171B&style=flat-square&color=F2700C&label=версия" alt="release"></a>
+<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases"><img src="https://img.shields.io/github/downloads/miron11265282/FlashLab-Miron1126/total?labelColor=15171B&style=flat-square&color=F2700C&label=скачиваний" alt="downloads"></a>
+<a href="https://github.com/miron11265282/FlashLab-Miron1126/stargazers"><img src="https://img.shields.io/github/stars/miron11265282/FlashLab-Miron1126?labelColor=15171B&style=flat-square&color=F2700C&label=⭐" alt="stars"></a>
 <img src="https://img.shields.io/badge/HTML_·_JS-555?style=flat-square" alt="HTML_·_JS">
-<img src="https://img.shields.io/badge/Windows_·_Mac_·_Linux_·_Android_·_iOS_·_Web-8a5a3b?style=flat-square" alt="platforms">
-<a href="https://github.com/miron11265282/FlashLab-Miron1126/commits"><img src="https://img.shields.io/github/last-commit/miron11265282/FlashLab-Miron1126?style=flat-square&label=обновлено" alt="last commit"></a>
+<img src="https://img.shields.io/badge/Windows_·_Mac_·_Linux_·_Android_·_iOS_·_Web-15171B?style=flat-square" alt="platforms">
+<a href="https://github.com/miron11265282/FlashLab-Miron1126/commits"><img src="https://img.shields.io/github/last-commit/miron11265282/FlashLab-Miron1126?labelColor=15171B&color=F2700C&style=flat-square&label=обновлено" alt="last commit"></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases/latest"><img src="https://img.shields.io/badge/⬇_Скачать_·_Download-f2b632?style=for-the-badge" alt="" height="36"></a>
-<a href="https://miron11265282.github.io/FlashLab-Miron1126/"><img src="https://img.shields.io/badge/🌐_Сайт_·_Website-111111?style=for-the-badge" alt="" height="36"></a>
-<a href="https://miron11265282.github.io/FlashLab-Miron1126/wiki/"><img src="https://img.shields.io/badge/📖_Вики_·_Wiki-2f7d6d?style=for-the-badge" alt="" height="36"></a>
+<a href="https://github.com/miron11265282/FlashLab-Miron1126/releases/latest"><img src="https://img.shields.io/badge/⬇_Скачать_·_Download-15171B?style=for-the-badge" alt="" height="36"></a>
+<a href="https://miron11265282.github.io/FlashLab-Miron1126/"><img src="https://img.shields.io/badge/🌐_Сайт_·_Website-15171B?style=for-the-badge" alt="" height="36"></a>
+<a href="https://miron11265282.github.io/FlashLab-Miron1126/wiki/"><img src="https://img.shields.io/badge/📖_Вики_·_Wiki-15171B?style=for-the-badge" alt="" height="36"></a>
 </p>
 
 > 🔧 **654 модели, 609 прошивок, настоящий 3D-ремонт.** Прошивай, раскирпичивай, меняй детали и разбирайся в загадочных поломках в детективной части «Расследование».
@@ -75,9 +75,9 @@
 
 <p align="center"><b>Автор · Author: Miron1126</b></p>
 <p align="center">
-<a href="https://t.me/miron1126"><img src="https://img.shields.io/badge/Telegram-@miron1126-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
-<a href="https://github.com/miron11265282"><img src="https://img.shields.io/badge/GitHub-miron11265282-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-<a href="https://www.youtube.com/@Miron11265"><img src="https://img.shields.io/badge/YouTube-Miron11265-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
+<a href="https://t.me/miron1126"><img src="https://img.shields.io/badge/Telegram-@miron1126-15171B?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+<a href="https://github.com/miron11265282"><img src="https://img.shields.io/badge/GitHub-miron11265282-15171B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://www.youtube.com/@Miron11265"><img src="https://img.shields.io/badge/YouTube-Miron11265-15171B?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
 </p>
 
 <p align="center"><sub>🎮 Другие проекты: <a href="https://github.com/miron11265282/PhoneLogy-Miron1126">📱 PhoneLogy</a> · <a href="https://github.com/miron11265282/FlashLab-Miron1126">⚡ Flash Lab</a> · <a href="https://github.com/miron11265282/TechShop-Miron1126">🖥 TechShop</a> · <a href="https://github.com/miron11265282/miron1126mess">💬 miron1126mess</a> · <a href="https://github.com/miron11265282/TechVerse-Miron1126">🧩 TechVerse</a> · <a href="https://github.com/miron11265282/Numerology-miron1126">🔮 Нумерология</a></sub><br><sub>⭐ Понравилось? Поставь звезду, это очень помогает!</sub></p>
